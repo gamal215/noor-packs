@@ -507,10 +507,9 @@ footer{border-top:1px solid var(--line);margin-top:34px;padding-top:14px;font-si
   <li><span class="t">المادة كاملة للترم<span class="s">كل حزم المادة، وأي حزمة جديدة تنزل خلال الترم</span></span><span class="n">120<small>جنيه</small></span></li>
 </ul>
 
-<h2>العروض الجارية</h2>
+<h2>العروض</h2>
 <div class="rule"></div>
-<div id="offers-live"></div>
-<p class="note">كل عرض مكتوب جنبه تاريخ بدايته ونهايته، وبيقفل لوحده في ميعاده. مفيش عرض دايم ولا خصم وهمي، ومفيش خصم «أول مشترين» لأن مفيش عدّاد حقيقي للطلبات.</p>
+<p class="note">مفيش عروض إضافية شغالة دلوقتي. السعر المكتوب جنب كل حزمة هو السعر، وأي عرض جديد يتكتب هنا بتاريخ بدايته ونهايته.</p>
 
 
 <h2>آراء المشترين</h2>
@@ -537,55 +536,7 @@ footer{border-top:1px solid var(--line);margin-top:34px;padding-top:14px;font-si
 <footer>© جمال أيمن</footer>
 </div>
 
-<script>
-(function(){
-  var box=document.getElementById('offers-live');
-  if(!box) return;
-  function cairo(){ try{ return new Date(new Date().toLocaleString('en-US',{timeZone:'Africa/Cairo'})); }catch(e){ return new Date(); } }
-  var now=cairo(), y=now.getFullYear(), m=now.getMonth(), d=now.getDate(), dow=now.getDay();
-  var today=new Date(y,m,d);
-  var dayIdx=Math.round((today-new Date(y,0,1))/86400000);
-  var packs=[].slice.call(document.querySelectorAll('article.pack'));
-  function ar(n){ return Number(n).toLocaleString('ar-EG'); }
-  function fd(dt){ return dt.toLocaleDateString('ar-EG',{day:'numeric',month:'long',year:'numeric'}); }
-  var cards=[];
 
-  if(packs.length){
-    var pick=packs[dayIdx % packs.length];
-    var base=parseInt(pick.getAttribute('data-base'),10);
-    var newp=Math.round(base*0.8);
-    var title=pick.querySelector('h3').textContent.trim();
-    var badge=document.createElement('div');
-    badge.className='daybadge';
-    badge.textContent='عرض اليوم · خصم ٢٠٪';
-    pick.insertBefore(badge,pick.firstChild);
-    var b=pick.querySelector('.price b');
-    if(b){ b.innerHTML='<s>'+ar(base)+'</s> '+ar(newp); }
-    cards.push({t:'عرض اليوم', d:'خصم ٢٠٪ على '+title+' — الحزمة بـ'+ar(newp)+' جنيه بدل '+ar(base)+' جنيه',
-                from:today, to:new Date(y,m,d,23,59), live:true});
-  }
-
-  var isWeekend=(dow===5||dow===6);
-  var fri=new Date(today);
-  if(dow===5){ fri=today; } else if(dow===6){ fri.setDate(d-1); } else { fri.setDate(d+((5-dow+7)%7)); }
-  var sat=new Date(fri.getFullYear(),fri.getMonth(),fri.getDate()+1);
-  cards.push({t:'عرض نهاية الأسبوع', d:'خصم ٢٥٪ على أي طلب فيه حزمتين أو أكتر',
-              from:fri, to:new Date(sat.getFullYear(),sat.getMonth(),sat.getDate(),23,59), live:isWeekend});
-
-  var lf=new Date(2026,11,14), lt=new Date(2026,11,31,23,59);
-  cards.push({t:'خصم الافتتاح', d:'خصم ١٠٪ إضافي على أي طلب',
-              from:lf, to:lt, live:(today>=lf && today<=lt)});
-
-  cards.forEach(function(c){
-    var el=document.createElement('div');
-    el.className='offer-card'+(c.live?' on':'');
-    el.innerHTML='<div class="oc-head"><b>'+c.t+'</b><span class="chip">'+(c.live?'شغّال دلوقتي':'قافل')+'</span></div>'+
-      '<p class="oc-d">'+c.d+'</p>'+
-      '<p class="oc-t">من '+fd(c.from)+' إلى '+fd(c.to)+'</p>';
-    box.appendChild(el);
-  });
-})();
-</script>
 </body>
               </html>
 
