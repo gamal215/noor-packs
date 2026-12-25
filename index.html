@@ -548,7 +548,7 @@ document.addEventListener('error',function(e){
   var i=e.target;
   if(!i||i.tagName!=='IMG')return;
   if(!i.dataset.r){i.dataset.r='1';var s=i.getAttribute('src');setTimeout(function(){i.src=s},3000);return;}
-  i.removeAttribute('src');i.alt='';i.className+=' miss';
+  i.alt='';i.className+=' miss';i.src='data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7';
 },true);
 </script>
 </body>
